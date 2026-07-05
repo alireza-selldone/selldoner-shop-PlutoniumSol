@@ -5842,12 +5842,8 @@ async function route() {
     } else if (current.route === "blog") {
       await renderBlogPage();
     } else if (current.route === "home" || current.route === "") {
-      await ensureProductsForPage();
-      await ensureBlogsLoaded();
       renderHomePage();
     } else {
-      await ensureProductsForPage();
-      await ensureBlogsLoaded();
       renderHomePage();
     }
   } catch (error) {

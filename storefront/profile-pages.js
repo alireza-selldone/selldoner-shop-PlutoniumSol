@@ -329,23 +329,7 @@ async function renderProfilePage() {
 }
 
 function hydrateProfileLinks() {
-  const nav = document.querySelector(".footer-bottom nav[aria-label='Legal'], footer nav[aria-label='Legal']");
-  if (!nav) return;
-
-  [
-    ["About us", "#about"],
-    ["Privacy", "#privacy"],
-    ["Terms", "#terms"],
-    ["Shipping", "#shipping"],
-    ["Returns", "#returns"],
-    ["Contact", "#contact"],
-  ].forEach(([label, href]) => {
-    if (nav.querySelector(`a[href="${href}"]`)) return;
-    const link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    nav.appendChild(link);
-  });
+  // PlutoniumSol has a custom footer; avoid injecting legacy profile links.
 }
 
 window.addEventListener("hashchange", () => {
